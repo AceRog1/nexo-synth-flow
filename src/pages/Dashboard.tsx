@@ -79,9 +79,9 @@ export default function Dashboard() {
       {/* Charts + Alerts */}
       <div className="grid grid-cols-3 gap-4">
         {/* Trend Chart */}
-        <div className="col-span-2 nexo-card p-4">
-          <h3 className="text-sm font-semibold mb-3">Tendencias Operativas (30 días)</h3>
-          <ResponsiveContainer width="100%" height={220}>
+        <div className="col-span-2 nexo-card p-4 pl-0">
+          <h3 className="text-sm font-semibold mb-3 ml-4">Tendencias Operativas (30 días)</h3>
+          <ResponsiveContainer width="100%" height={380}>
             <LineChart data={trendData}>
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis dataKey="dia" tick={{ fontSize: 10 }} stroke="hsl(var(--muted-foreground))" />
@@ -99,7 +99,7 @@ export default function Dashboard() {
       </div>
 
       {/* Heatmap */}
-      <HeatmapTable />
+      {/*<HeatmapTable />*/}
     </div>
   );
 }

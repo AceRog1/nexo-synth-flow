@@ -14,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 4%;
 
-    --primary: 218 70% 21%; /* #0F2A5A */
+    --primary: 218 70% 21%; /* #0F2A5A  --primary: 217 45% 18%;*/
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 17% 93%;
@@ -43,11 +43,11 @@
     --nexo-risk: 355 85% 41%;
 
     /* Sidebar */
-    --sidebar-background: 218 70% 21%;
-    --sidebar-foreground: 210 40% 92%;
+    --sidebar-background: 0 0% 5%; /*--sidebar-background: 217 45% 18%; 218 70% 21%*/
+    --sidebar-foreground: 210 40% 92%; /**/
     --sidebar-primary: 0 0% 100%;
     --sidebar-primary-foreground: 218 70% 21%;
-    --sidebar-accent: 218 70% 28%;
+    --sidebar-accent: 217 45% 18%; /*218 70% 28%;*/
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 218 50% 30%;
     --sidebar-ring: 161 79% 27%;
@@ -76,6 +76,13 @@
   }
   .nexo-gradient-ia {
     background: linear-gradient(135deg, hsl(161 79% 27%), hsl(161 79% 37%));
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
 

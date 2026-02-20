@@ -53,7 +53,7 @@ export default function WorkflowEngine() {
     <div className="flex flex-col gap-4 h-[calc(100vh-8rem)]">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold flex items-center gap-2"><Workflow className="h-5 w-5 text-nexo-ia" /> Motor de Workflows</h1>
+          <h1 className="text-xl font-bold flex items-center gap-2"><Workflow className="h-5 w-5 text-nexo-ia" /> Workflows</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Automatización visual con drag & drop</p>
         </div>
         <div className="flex gap-2">

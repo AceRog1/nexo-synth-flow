@@ -15,7 +15,7 @@ export function Topbar({ onToggleChat, chatOpen }: TopbarProps) {
   const { toggleSidebar } = useSidebar();
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between border-b bg-card px-4 gap-4">
+    <header className="sticky top-0 z-50 flex h-14 shrink-0 items-center justify-between border-b bg-card px-4 gap-4">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={toggleSidebar}>
           <PanelLeft className="h-4 w-4" />

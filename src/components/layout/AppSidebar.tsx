@@ -3,7 +3,7 @@ import {
   LayoutDashboard, AlertTriangle, DollarSign, Network, Route,
   Cpu, FlaskConical, Gauge, TrendingUp,
   Factory, Package, ShoppingCart, BarChart3, Truck,
-  Bot, Workflow, Brain, PackageSearch, ShoppingBag,
+  Bot, Workflow, PackageSearch, ShoppingBag,
   PieChart, Receipt, FileDown
 } from 'lucide-react';
 import {
@@ -59,7 +59,7 @@ const sections = [
       { title: 'Agente Producción', url: '/agente-produccion', icon: Factory },
       { title: 'Agente Compras', url: '/agente-compras', icon: ShoppingBag },
       { title: 'Agente Inventario', url: '/agente-inventario', icon: PackageSearch },
-      { title: 'Motor de Workflows', url: '/workflows', icon: Workflow },
+      { title: 'Workflows', url: '/workflows', icon: Workflow },
     ],
   },
   {
@@ -81,8 +81,8 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg nexo-gradient-ia">
-            <Brain className="h-5 w-5 text-white" />
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg overflow-hidden">
+            <img src="/nexo_logo_blanco.svg" alt="NEXO" className="h-full w-full object-contain" />
           </div>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="text-sm font-bold tracking-wider text-sidebar-primary">NEXO</span>

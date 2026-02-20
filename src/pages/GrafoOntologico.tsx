@@ -1,12 +1,12 @@
-import { useCallback, useMemo, useState } from 'react';
-import { ReactFlow, Controls, Background, MiniMap, useNodesState, useEdgesState, type Node, type Edge, MarkerType, Panel } from '@xyflow/react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ReactFlow, Controls, Background, MiniMap, useNodesState, useEdgesState, addEdge, type Node, type Edge, type Connection, MarkerType, Panel } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { useNexo } from '@/data/store';
 import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { X, Network, Zap, Eye } from 'lucide-react';
+import { X, Network, Zap, Eye, Link2, Trash2 } from 'lucide-react';
 
 const entityColors: Record<string, string> = {
   Material: '#0E7C61',
@@ -79,6 +79,7 @@ export default function GrafoOntologico() {
   const location = useLocation();
   const [activeFilters, setActiveFilters] = useState<string[]>(entityFilters);
   const [selectedNode, setSelectedNode] = useState<Node | null>(null);
+  const [selectedEdge, setSelectedEdge] = useState<Edge | null>(null);
   const [impactMode, setImpactMode] = useState(false);
 
   const { nodes: initialNodes, edges: initialEdges } = useMemo(
@@ -100,7 +101,40 @@ export default function GrafoOntologico() {
 
   const onNodeClick = useCallback((_: any, node: Node) => {
     setSelectedNode(node);
+    setSelectedEdge(null);
   }, []);
+
+  const onEdgeClick = useCallback((_: any, edge: Edge) => {
+    setSelectedEdge(edge);
+    setSelectedNode(null);
+  }, []);
+
+  const onConnect = useCallback((params: Connection) => {
+    setEdges(eds =>
+      addEdge(
+        {
+          ...params,
+          style: { stroke: '#94a3b8', strokeWidth: 1 },
+          markerEnd: { type: MarkerType.ArrowClosed, width: 8, height: 8 },
+        },
+        eds
+      )
+    );
+  }, [setEdges]);
+
+  const onRemoveEdge = useCallback(() => {
+    if (selectedEdge) {
+      setEdges(eds => eds.filter(e => e.id !== selectedEdge.id));
+      setSelectedEdge(null);
+    }
+  }, [selectedEdge, setEdges]);
+
+  // Limpiar selectedEdge si la arista fue eliminada por teclado
+  useEffect(() => {
+    if (selectedEdge && !edges.some(e => e.id === selectedEdge.id)) {
+      setSelectedEdge(null);
+    }
+  }, [edges, selectedEdge]);
 
   return (
     <div className="flex flex-col gap-4 h-[calc(100vh-8rem)]">
@@ -110,6 +144,9 @@ export default function GrafoOntologico() {
           <p className="text-sm text-muted-foreground mt-0.5">Visualización de relaciones entre entidades</p>
         </div>
         <div className="flex items-center gap-2">
+          <span className="text-[10px] text-muted-foreground hidden sm:inline">
+            <Link2 className="inline h-3 w-3 mr-0.5" /> Arrastra entre nodos para conectar · Supr para eliminar
+          </span>
           <Button
             variant={impactMode ? 'default' : 'outline'}
             size="sm"
@@ -143,6 +180,8 @@ export default function GrafoOntologico() {
           onNodesChange={onNodesChange}
           onEdgesChange={onEdgesChange}
           onNodeClick={onNodeClick}
+          onEdgeClick={onEdgeClick}
+          onConnect={onConnect}
           fitView
           minZoom={0.3}
           maxZoom={2}
@@ -157,45 +196,82 @@ export default function GrafoOntologico() {
         </ReactFlow>
 
         {/* Sidepanel */}
-        {selectedNode && (
+        {(selectedNode || selectedEdge) && (
           <div className="absolute right-0 top-0 h-full w-80 border-l bg-card shadow-lg z-10">
             <div className="flex items-center justify-between border-b p-3">
               <div className="flex items-center gap-2">
-                <Eye className="h-4 w-4" />
-                <span className="text-sm font-semibold">{(selectedNode.data as any).label}</span>
+                {selectedNode ? (
+                  <>
+                    <Eye className="h-4 w-4" />
+                    <span className="text-sm font-semibold">{(selectedNode.data as any).label}</span>
+                  </>
+                ) : (
+                  <>
+                    <Link2 className="h-4 w-4" />
+                    <span className="text-sm font-semibold">Relación</span>
+                  </>
+                )}
               </div>
-              <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setSelectedNode(null)}>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={() => { setSelectedNode(null); setSelectedEdge(null); }}
+              >
                 <X className="h-4 w-4" />
               </Button>
             </div>
             <ScrollArea className="h-[calc(100%-48px)] p-4">
-              <div className="flex flex-col gap-4 text-xs">
-                <div>
-                  <span className="font-semibold text-muted-foreground">Tipo</span>
-                  <Badge className="ml-2 text-[10px]" style={{ backgroundColor: entityColors[(selectedNode.data as any).entityType] }}>
-                    {(selectedNode.data as any).entityType}
-                  </Badge>
+              {selectedNode ? (
+                <div className="flex flex-col gap-4 text-xs">
+                  <div>
+                    <span className="font-semibold text-muted-foreground">Tipo</span>
+                    <Badge className="ml-2 text-[10px]" style={{ backgroundColor: entityColors[(selectedNode.data as any).entityType] }}>
+                      {(selectedNode.data as any).entityType}
+                    </Badge>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-muted-foreground">ID</span>
+                    <p className="font-mono mt-0.5">{selectedNode.id}</p>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-muted-foreground">Relaciones</span>
+                    <p className="mt-0.5">{edges.filter(e => e.source === selectedNode.id || e.target === selectedNode.id).length} conexiones</p>
+                  </div>
+                  <div className="border-t pt-3 flex flex-col gap-2">
+                    <Button size="sm" variant="outline" className="text-xs h-7 w-full justify-start gap-2">
+                      <Eye className="h-3 w-3" /> Ver trazabilidad
+                    </Button>
+                    <Button size="sm" variant="outline" className="text-xs h-7 w-full justify-start gap-2 text-nexo-simulation border-nexo-simulation/30">
+                      <Zap className="h-3 w-3" /> Simular impacto
+                    </Button>
+                    <Button size="sm" variant="outline" className="text-xs h-7 w-full justify-start gap-2 text-nexo-ia border-nexo-ia/30">
+                      <Network className="h-3 w-3" /> Consultar IA
+                    </Button>
+                  </div>
                 </div>
-                <div>
-                  <span className="font-semibold text-muted-foreground">ID</span>
-                  <p className="font-mono mt-0.5">{selectedNode.id}</p>
+              ) : selectedEdge ? (
+                <div className="flex flex-col gap-4 text-xs">
+                  <div>
+                    <span className="font-semibold text-muted-foreground">Origen</span>
+                    <p className="font-mono mt-0.5">{(nodes.find(n => n.id === selectedEdge.source)?.data as any)?.label ?? selectedEdge.source}</p>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-muted-foreground">Destino</span>
+                    <p className="font-mono mt-0.5">{(nodes.find(n => n.id === selectedEdge.target)?.data as any)?.label ?? selectedEdge.target}</p>
+                  </div>
+                  <div className="border-t pt-3">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="text-xs h-7 w-full justify-start gap-2 text-destructive border-destructive/30 hover:bg-destructive/10"
+                      onClick={onRemoveEdge}
+                    >
+                      <Trash2 className="h-3 w-3" /> Quitar relación
+                    </Button>
+                  </div>
                 </div>
-                <div>
-                  <span className="font-semibold text-muted-foreground">Relaciones</span>
-                  <p className="mt-0.5">{edges.filter(e => e.source === selectedNode.id || e.target === selectedNode.id).length} conexiones</p>
-                </div>
-                <div className="border-t pt-3 flex flex-col gap-2">
-                  <Button size="sm" variant="outline" className="text-xs h-7 w-full justify-start gap-2">
-                    <Eye className="h-3 w-3" /> Ver trazabilidad
-                  </Button>
-                  <Button size="sm" variant="outline" className="text-xs h-7 w-full justify-start gap-2 text-nexo-simulation border-nexo-simulation/30">
-                    <Zap className="h-3 w-3" /> Simular impacto
-                  </Button>
-                  <Button size="sm" variant="outline" className="text-xs h-7 w-full justify-start gap-2 text-nexo-ia border-nexo-ia/30">
-                    <Network className="h-3 w-3" /> Consultar IA
-                  </Button>
-                </div>
-              </div>
+              ) : null}
             </ScrollArea>
           </div>
         )}
