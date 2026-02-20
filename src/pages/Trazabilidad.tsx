@@ -1,111 +1,111 @@
 import { useState } from 'react';
 import { useNexo } from '@/data/store';
-import { Route, Network, CheckCircle2, Clock, Circle, MapPin } from 'lucide-react';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useNavigate } from 'react-router-dom';
+import { Route, Sparkles } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { InternalFlowGraph } from '@/components/trazabilidad/InternalFlowGraph';
+import type { Lote, Material, Proveedor } from '@/data/types';
 
-const statusIcon = { completado: CheckCircle2, en_curso: Clock, pendiente: Circle };
-const statusColor = { completado: 'text-nexo-ia', en_curso: 'text-nexo-warning', pendiente: 'text-muted-foreground' };
+function getProveedor(lote: Lote, materiales: Material[], proveedores: Proveedor[]): Proveedor | null {
+  const first = lote.trazabilidad.materialesConsumidos[0];
+  const mat = first ? materiales.find(m => m.id === first.materialId) : null;
+  return mat ? (proveedores.find(p => p.id === mat.proveedorId) ?? null) : null;
+}
+
+function riskScore(lote: Lote): { score: number; label: string; color: string } {
+  const qcRisk = lote.trazabilidad.calidad.resultado === 'rechazado' ? 80 : lote.trazabilidad.calidad.resultado === 'pendiente' ? 40 : 10;
+  const estadoRisk = lote.estado === 'transito' ? 25 : lote.estado === 'calidad' ? 15 : 5;
+  const score = Math.min(100, qcRisk + estadoRisk + Math.floor(Math.random() * 15));
+  if (score >= 60) return { score, label: 'Alto', color: 'bg-nexo-risk/10 text-nexo-risk border-nexo-risk/30' };
+  if (score >= 35) return { score, label: 'Medio', color: 'bg-nexo-warning/10 text-nexo-warning border-nexo-warning/30' };
+  return { score, label: 'Bajo', color: 'bg-nexo-ia/10 text-nexo-ia border-nexo-ia/30' };
+}
 
 export default function Trazabilidad() {
   const { state } = useNexo();
-  const navigate = useNavigate();
-  const visibleLotes = state.lotes.slice(0, 20);
+  const visibleLotes = state.lotes.slice(0, 24);
   const [selectedLote, setSelectedLote] = useState(visibleLotes[0]?.id || '');
   const lote = state.lotes.find(l => l.id === selectedLote);
+  const proveedor = lote ? getProveedor(lote, state.materiales, state.proveedores) : null;
+
+  const procesosActivos = visibleLotes.slice(0, 15).map(l => ({ lote: l, stage: l.estado }));
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-bold flex items-center gap-2"><Route className="h-5 w-5 text-nexo-ia" /> Trazabilidad</h1>
-          <p className="text-sm text-muted-foreground mt-0.5">Seguimiento interno y externo de lotes</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Select value={selectedLote} onValueChange={setSelectedLote}>
-            <SelectTrigger className="h-8 w-48 text-xs">
-              <SelectValue placeholder="Seleccionar lote" />
-            </SelectTrigger>
-            <SelectContent>
-              {visibleLotes.map(l => (
-                <SelectItem key={l.id} value={l.id} className="text-xs">{l.id}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5" onClick={() => navigate('/grafo')}>
-            <Network className="h-3 w-3" /> Ver en Grafo
-          </Button>
-        </div>
+      <div>
+        <h1 className="text-xl font-bold flex items-center gap-2"><Route className="h-5 w-5 text-nexo-ia" /> Trazabilidad</h1>
+        <p className="text-sm text-muted-foreground mt-0.5">Seguimiento interno y externo de lotes</p>
       </div>
 
       {lote && (
-        <Tabs defaultValue="interna">
-          <TabsList>
-            <TabsTrigger value="interna" className="text-xs">Interna</TabsTrigger>
-            <TabsTrigger value="externa" className="text-xs">Externa</TabsTrigger>
-          </TabsList>
+        <div className="nexo-card overflow-hidden mt-4">
+          {/* Header: LOT | Risk Score | AI Insights */}
+          <div className="flex items-center justify-between gap-4 px-4 py-3 border-b bg-muted/30">
+            <div className="flex items-center gap-3">
+              <span className="font-semibold text-sm">{lote.id}</span>
+              {(() => {
+                const rs = riskScore(lote);
+                return (
+                  <Badge variant="outline" className={`text-[10px] h-5 ${rs.color}`}>
+                    Risk {rs.score}% · {rs.label}
+                  </Badge>
+                );
+              })()}
+            </div>
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Sparkles className="h-3.5 w-3 text-nexo-ia" />
+              <span>AI Insights: {lote.trazabilidad.calidad.resultado === 'aprobado' ? 'Sin anomalías' : lote.trazabilidad.calidad.resultado === 'pendiente' ? 'Pendiente QC' : 'Revisar calidad'}</span>
+            </div>
+          </div>
 
-          <TabsContent value="interna" className="mt-4">
-            <div className="nexo-card p-6">
-              <div className="relative pl-8 flex flex-col gap-6">
-                <div className="absolute left-3 top-0 bottom-0 w-0.5 bg-border" />
-                {[
-                  { titulo: 'Producción', detalle: `Máquina: ${lote.trazabilidad.produccion.maquina} | Operario: ${lote.trazabilidad.produccion.operario}`, fecha: lote.trazabilidad.produccion.fecha, done: true },
-                  { titulo: 'Control de Calidad', detalle: `Inspector: ${lote.trazabilidad.calidad.inspector} | Resultado: ${lote.trazabilidad.calidad.resultado}`, fecha: lote.trazabilidad.calidad.fecha, done: lote.trazabilidad.calidad.resultado !== 'pendiente' },
-                  { titulo: 'Almacén', detalle: `Ubicación: ${lote.trazabilidad.almacen.ubicacion}`, fecha: lote.trazabilidad.almacen.fecha, done: true },
-                  { titulo: 'Materiales Consumidos', detalle: lote.trazabilidad.materialesConsumidos.map(m => `${m.materialId}: ${m.cantidad}`).join(', '), fecha: '', done: true },
-                ].map((step, i) => (
-                  <div key={i} className="relative">
-                    <div className={`absolute -left-8 top-0.5 h-5 w-5 rounded-full border-2 flex items-center justify-center ${step.done ? 'bg-nexo-ia border-nexo-ia' : 'bg-card border-muted-foreground'}`}>
-                      {step.done && <CheckCircle2 className="h-3 w-3 text-white" />}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold">{step.titulo}</span>
-                        {step.fecha && <span className="text-[10px] text-muted-foreground">{step.fecha}</span>}
-                      </div>
-                      <p className="text-xs text-muted-foreground mt-0.5">{step.detalle}</p>
-                    </div>
-                  </div>
-                ))}
+          {/* Context Panel + Grafo especializado */}
+          <div className="flex">
+            <div className="w-56 shrink-0 border-r p-4 flex flex-col gap-4">
+              <div>
+                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Propiedades</p>
+                <ul className="text-xs mt-1.5 space-y-1 text-muted-foreground">
+                  <li>Cantidad: {lote.cantidad}</li>
+                  <li>Fecha: {lote.fechaProduccion}</li>
+                  <li>Producto: {state.productos.find(p => p.id === lote.productoId)?.nombre?.split(' ').slice(0, 2).join(' ') ?? lote.productoId}</li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide">Metadata</p>
+                <ul className="text-xs mt-1.5 space-y-1 text-muted-foreground">
+                  <li>Máquina: {lote.trazabilidad.produccion.maquina}</li>
+                  <li>Operario: {lote.trazabilidad.produccion.operario}</li>
+                  <li>Inspector: {lote.trazabilidad.calidad.inspector}</li>
+                </ul>
               </div>
             </div>
-          </TabsContent>
-
-          <TabsContent value="externa" className="mt-4">
-            <div className="nexo-card p-6">
-              <div className="flex items-center gap-2 overflow-x-auto pb-4">
-                {lote.logistica.etapas.map((etapa, i) => {
-                  const Icon = statusIcon[etapa.estado];
-                  return (
-                    <div key={i} className="flex items-center">
-                      <div className="flex flex-col items-center min-w-[120px]">
-                        <div className={`flex h-10 w-10 items-center justify-center rounded-full border-2 ${
-                          etapa.estado === 'completado' ? 'bg-nexo-ia/10 border-nexo-ia' :
-                          etapa.estado === 'en_curso' ? 'bg-nexo-warning/10 border-nexo-warning' :
-                          'bg-muted border-muted-foreground/30'
-                        }`}>
-                          <Icon className={`h-5 w-5 ${statusColor[etapa.estado]}`} />
-                        </div>
-                        <span className="text-xs font-medium mt-2">{etapa.nombre}</span>
-                        <span className="text-[10px] text-muted-foreground">{etapa.fecha || '—'}</span>
-                        <div className="flex items-center gap-1 mt-0.5">
-                          <MapPin className="h-3 w-3 text-muted-foreground" />
-                          <span className="text-[10px] text-muted-foreground">{etapa.ubicacion}</span>
-                        </div>
-                      </div>
-                      {i < lote.logistica.etapas.length - 1 && (
-                        <div className={`h-0.5 w-12 ${etapa.estado === 'completado' ? 'bg-nexo-ia' : 'bg-border'}`} />
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="flex-1 p-4">
+              <InternalFlowGraph
+                key={lote.id}
+                lote={lote}
+                proveedor={proveedor}
+                materiales={state.materiales}
+                proveedores={state.proveedores}
+              />
             </div>
-          </TabsContent>
-        </Tabs>
+          </div>
+
+          {/* Procesos activos */}
+          <div className="border-t px-4 py-3 bg-muted/20">
+            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wide mb-2">Procesos activos</p>
+            <div className="flex gap-2 flex-wrap">
+              {procesosActivos.map(({ lote: l }) => (
+                <button
+                  key={l.id}
+                  onClick={() => setSelectedLote(l.id)}
+                  className={`text-[10px] px-2.5 py-1 rounded-md border transition-colors ${
+                    selectedLote === l.id ? 'bg-nexo-ia/10 border-nexo-ia text-nexo-ia' : 'bg-card border-border hover:border-nexo-ia/50'
+                  }`}
+                >
+                  {l.id} · {l.estado}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
