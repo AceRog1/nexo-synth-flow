@@ -18,7 +18,7 @@ const sections = [
     color: 'text-blue-400',
     items: [
       { title: 'Dashboard Ejecutivo', url: '/', icon: LayoutDashboard },
-      { title: 'Riesgos Globales', url: '/riesgos', icon: AlertTriangle },
+      { title: 'Riesgos', url: '/riesgos', icon: AlertTriangle },
       { title: 'Impacto Financiero', url: '/impacto-financiero', icon: DollarSign },
     ],
   },
