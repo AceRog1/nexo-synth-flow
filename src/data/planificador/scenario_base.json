@@ -1,0 +1,13 @@
+{
+  "nombre": "Base Q2",
+  "series": [
+    { "dia": 1, "valor": 50 },
+    { "dia": 5, "valor": 55 },
+    { "dia": 10, "valor": 57 },
+    { "dia": 15, "valor": 60 },
+    { "dia": 20, "valor": 62 },
+    { "dia": 25, "valor": 64 },
+    { "dia": 30, "valor": 65 }
+  ]
+}
+

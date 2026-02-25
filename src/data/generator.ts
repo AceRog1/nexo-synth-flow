@@ -1,4 +1,4 @@
-import type { NexoState, Sucursal, Proveedor, Material, Producto, OrdenProduccion, Lote, OrdenCompra, Pedido, Cliente, AlertaIA, KPI, AgentState, TrazabilidadInterna, TrazabilidadExterna } from './types';
+import type { NexoState, Sucursal, Proveedor, Material, Producto, OrdenProduccion, Lote, OrdenCompra, Pedido, Cliente, AlertaIA, KPI, AgentState, TrazabilidadInterna, TrazabilidadExterna, Planificacion, AgentCatalogItem } from './types';
 
 const sucursales: Sucursal[] = [
   { id: 'SUC-001', nombre: 'Planta Lima Norte', ciudad: 'Lima', region: 'Lima' },
@@ -254,6 +254,148 @@ function generateAgents(): AgentState[] {
   ];
 }
 
+function generatePlanificaciones(): Planificacion[] {
+  const now = new Date().toISOString();
+  const iso = (d: Date) => d.toISOString().split('T')[0];
+  const d = (days: number) => { const x = new Date(); x.setDate(x.getDate() + days); return x; };
+  return [
+    {
+      id: 'PLAN-001',
+      nombre: 'Plan Q1 2026',
+      periodo: 'mes',
+      fechaInicio: '2026-01-01',
+      fechaFin: '2026-03-31',
+      vigente: false,
+      estado: 'cerrado',
+      proyecciones: { OTIF: 87, margen: 22, inventario_dias: 18 },
+      agentesUsados: ['AGT-DF', 'AGT-PP'],
+      creadoEn: '2025-12-15T10:00:00Z',
+      actualizadoEn: '2026-03-31T18:00:00Z',
+    },
+    {
+      id: 'PLAN-002',
+      nombre: 'Plan Q2 2026',
+      periodo: 'mes',
+      fechaInicio: '2026-04-01',
+      fechaFin: '2026-06-30',
+      vigente: true,
+      estado: 'vigente',
+      proyecciones: { OTIF: 89, margen: 23, inventario_dias: 20 },
+      agentesUsados: ['AGT-DF', 'AGT-IO', 'AGT-PP'],
+      creadoEn: '2026-03-20T09:00:00Z',
+      actualizadoEn: now,
+    },
+    {
+      id: 'PLAN-003',
+      nombre: 'Plan Semana 12',
+      periodo: 'semana',
+      fechaInicio: iso(d(7)),
+      fechaFin: iso(d(13)),
+      vigente: false,
+      estado: 'cerrado',
+      proyecciones: { OTIF: 91, demanda: 1200 },
+      creadoEn: dateStr(14),
+      actualizadoEn: dateStr(7),
+    },
+    {
+      id: 'PLAN-004',
+      nombre: 'Plan Año 2026',
+      periodo: 'año',
+      fechaInicio: '2026-01-01',
+      fechaFin: '2026-12-31',
+      vigente: false,
+      estado: 'en_revision',
+      proyecciones: { OTIF: 90, margen: 24, crecimiento: 8 },
+      agentesUsados: ['AGT-DF', 'AGT-TREND', 'AGT-COST'],
+      creadoEn: '2025-11-01T00:00:00Z',
+      actualizadoEn: now,
+    },
+    {
+      id: 'PLAN-005',
+      nombre: 'Plan Q3 2026 (borrador)',
+      periodo: 'mes',
+      fechaInicio: '2026-07-01',
+      fechaFin: '2026-09-30',
+      vigente: false,
+      estado: 'borrador',
+      proyecciones: { OTIF: 90, margen: 23.5, inventario_dias: 21 },
+      agentesUsados: ['AGT-TREND'],
+      creadoEn: now,
+      actualizadoEn: now,
+    },
+    {
+      id: 'PLAN-006',
+      nombre: 'Plan Julio (borrador)',
+      periodo: 'mes',
+      fechaInicio: '2026-07-01',
+      fechaFin: '2026-07-31',
+      vigente: false,
+      estado: 'borrador',
+      proyecciones: { ventas: 1850000, cumplimiento: 78 },
+      creadoEn: now,
+      actualizadoEn: now,
+    },
+    {
+      id: 'PLAN-007',
+      nombre: 'Plan H2 2026 (borrador)',
+      periodo: 'mes',
+      fechaInicio: '2026-07-01',
+      fechaFin: '2026-12-31',
+      vigente: false,
+      estado: 'borrador',
+      proyecciones: { OTIF: 91, margen: 24, crecimiento: 6 },
+      agentesUsados: ['AGT-PROD', 'AGT-TREND'],
+      creadoEn: now,
+      actualizadoEn: now,
+    },
+  ];
+}
+
+function generateAgentesCatalogo(): AgentCatalogItem[] {
+  return [
+    {
+      id: 'AGT-PROD',
+      nombre: 'Agente Producción',
+      tipo: 'produccion',
+      descripcion: 'Planificación y optimización de órdenes de producción.',
+      inputs: ['Capacidad por línea', 'Prioridades', 'Órdenes en curso'],
+      outputs: ['Secuencias optimizadas', 'Turnos extra sugeridos', 'Recomendaciones de reprogramación'],
+      estado: 'esperando_ordenes',
+      ultimaRecomendacion: 'Reprogramar OP-0023 para evitar conflicto con mantenimiento de LN-M02.',
+    },
+    {
+      id: 'AGT-COMP',
+      nombre: 'Agente Compras',
+      tipo: 'compras',
+      descripcion: 'Gestión de compras y proveedores.',
+      inputs: ['Requerimientos', 'Lead times', 'Proveedores aprobados'],
+      outputs: ['Órdenes de compra sugeridas', 'Proveedores alternativos', 'Alertas de reorden'],
+      estado: 'esperando_ordenes',
+      ultimaRecomendacion: 'Generar OC urgente a PeruPlast por 500kg de Polietileno HD.',
+    },
+    {
+      id: 'AGT-INV',
+      nombre: 'Agente Inventario',
+      tipo: 'inventario',
+      descripcion: 'Optimización de niveles de inventario y redistribución.',
+      inputs: ['Stock actual', 'Demanda proyectada', 'Ubicaciones'],
+      outputs: ['Puntos de reorden', 'Transferencias sugeridas', 'Alertas de stock'],
+      estado: 'esperando_ordenes',
+      ultimaRecomendacion: 'Redistribuir stock de MAT-005 desde CD Callao a Planta Arequipa.',
+    },
+    {
+      id: 'AGT-TREND',
+      nombre: 'Agente de tendencias',
+      tipo: 'trend',
+      descripcion: 'Tendencias en ventas y redes sociales.',
+      inputs: ['Búsqueda de tendencias (activable)'],
+      outputs: ['Informe de tendencias en plataformas de venta y redes sociales'],
+      estado: 'esperando_ordenes',
+      ultimaRecomendacion: 'Tendencia al alza: equipos solares y eficiencia energética; a la baja: equipos legacy.',
+    },
+  ];
+}
+
 export function generateNexoData(): NexoState {
   const materials = generateMaterials();
   const products = generateProducts(materials);
@@ -276,6 +418,9 @@ export function generateNexoData(): NexoState {
     alertas: generateAlerts(),
     kpis: generateKPIs(),
     agentes: generateAgents(),
+    planificaciones: generatePlanificaciones(),
+    agentesCatalogo: generateAgentesCatalogo(),
+    agentesActivos: ['AGT-PROD', 'AGT-COMP', 'AGT-INV', 'AGT-TREND'],
     sucursalActiva: 'SUC-001',
     rolActivo: 'admin',
   };
