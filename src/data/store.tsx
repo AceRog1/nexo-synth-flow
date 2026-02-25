@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
-import type { NexoState, RolUsuario } from './types';
+import type { NexoState, RolUsuario, Planificacion, AgentCatalogItem } from './types';
 import { generateNexoData } from './generator';
 
 interface NexoContextType {
@@ -7,6 +7,10 @@ interface NexoContextType {
   setSucursalActiva: (id: string) => void;
   setRolActivo: (rol: RolUsuario) => void;
   updateState: (partial: Partial<NexoState>) => void;
+  toggleAgente: (id: string) => void;
+  setAgentesActivos: (ids: string[]) => void;
+  addPlanificacion: (p: Planificacion) => void;
+  setEstadoAgente: (id: string, estado: AgentCatalogItem['estado'], tareaActual?: string, informePendiente?: string) => void;
 }
 
 const NexoContext = createContext<NexoContextType | null>(null);
@@ -28,7 +32,52 @@ export function NexoProvider({ children }: { children: React.ReactNode }) {
     setState(prev => ({ ...prev, ...partial }));
   }, []);
 
-  const value = useMemo(() => ({ state, setSucursalActiva, setRolActivo, updateState }), [state, setSucursalActiva, setRolActivo, updateState]);
+  const toggleAgente = useCallback((id: string) => {
+    setState(prev => {
+      const active = prev.agentesActivos.includes(id)
+        ? prev.agentesActivos.filter(x => x !== id)
+        : [...prev.agentesActivos, id];
+      return { ...prev, agentesActivos: active };
+    });
+  }, []);
+
+  const setAgentesActivos = useCallback((ids: string[]) => {
+    setState(prev => ({ ...prev, agentesActivos: ids }));
+  }, []);
+
+  const addPlanificacion = useCallback((p: Planificacion) => {
+    setState(prev => ({
+      ...prev,
+      planificaciones: [p, ...prev.planificaciones],
+    }));
+  }, []);
+
+  const setEstadoAgente = useCallback((
+    id: string,
+    estado: AgentCatalogItem['estado'],
+    tareaActual?: string,
+    informePendiente?: string
+  ) => {
+    setState(prev => ({
+      ...prev,
+      agentesCatalogo: prev.agentesCatalogo.map(a =>
+        a.id === id
+          ? { ...a, estado, tareaActual: tareaActual ?? a.tareaActual, informePendiente: informePendiente ?? a.informePendiente }
+          : a
+      ),
+    }));
+  }, []);
+
+  const value = useMemo(() => ({
+    state,
+    setSucursalActiva,
+    setRolActivo,
+    updateState,
+    toggleAgente,
+    setAgentesActivos,
+    addPlanificacion,
+    setEstadoAgente,
+  }), [state, setSucursalActiva, setRolActivo, updateState, toggleAgente, setAgentesActivos, addPlanificacion, setEstadoAgente]);
 
   return <NexoContext.Provider value={value}>{children}</NexoContext.Provider>;
 }

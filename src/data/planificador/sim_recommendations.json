@@ -1,0 +1,33 @@
+[
+  {
+    "id": "sim-rec-001",
+    "accion": "Activar turno extra en Lima 2",
+    "impacto": {
+      "OTIF": 3,
+      "costo": 12000
+    },
+    "confianza": 0.87,
+    "trace": ["Linea:2", "Planta:Lima 2", "Proveedor:X"]
+  },
+  {
+    "id": "sim-rec-002",
+    "accion": "Mover 30% de pedidos a proveedor alternativo",
+    "impacto": {
+      "OTIF": 1.5,
+      "costo": 8000
+    },
+    "confianza": 0.8,
+    "trace": ["Proveedor:Y", "SKU:GP-3K"]
+  },
+  {
+    "id": "sim-rec-003",
+    "accion": "Priorizar SKUs de mayor margen en Q3",
+    "impacto": {
+      "OTIF": 1.2,
+      "costo": 5000
+    },
+    "confianza": 0.83,
+    "trace": ["SKU:TE-400", "SKU:PS-200"]
+  }
+]
+

@@ -1,0 +1,36 @@
+[
+  {
+    "sku": "GP-3K",
+    "producto": "Generador GP-3K",
+    "demand": 204,
+    "stock": 20,
+    "faltante": 184,
+    "order": 221,
+    "lead_time": "12d",
+    "riesgo": "alto",
+    "origen": "ProductionPlannerAgent"
+  },
+  {
+    "sku": "TF-100",
+    "producto": "Tanque Industrial TK-500",
+    "demand": 216,
+    "stock": 75,
+    "faltante": 141,
+    "order": 169,
+    "lead_time": "32d",
+    "riesgo": "alto",
+    "origen": "InventoryOptimizerAgent"
+  },
+  {
+    "sku": "PS-200",
+    "producto": "Panel Solar PS-200",
+    "demand": 180,
+    "stock": 120,
+    "faltante": 60,
+    "order": 90,
+    "lead_time": "18d",
+    "riesgo": "medio",
+    "origen": "ProductionPlannerAgent"
+  }
+]
+
