@@ -137,6 +137,50 @@ export interface AgentState {
   decisiones: { fecha: string; accion: string; resultado: string }[];
 }
 
+export type PeriodoPlanificacion = 'semana' | 'mes' | 'año';
+export type EstadoPlanificacion = 'borrador' | 'en_revision' | 'vigente' | 'cerrado';
+
+export interface Planificacion {
+  id: string;
+  nombre: string;
+  periodo: PeriodoPlanificacion;
+  fechaInicio: string;
+  fechaFin: string;
+  vigente: boolean;
+  estado: EstadoPlanificacion;
+  proyecciones: Record<string, number | string>;
+  agentesUsados?: string[];
+  creadoEn: string;
+  actualizadoEn: string;
+}
+
+export type AgentEstadoAgente = 'esperando_ordenes' | 'ejecutando' | 'terminado_esperando_informe';
+
+export type AgentTipoCatalogo =
+  | 'produccion'
+  | 'compras'
+  | 'inventario'
+  | 'demand_forecast'
+  | 'inventory_optimizer'
+  | 'production_planner'
+  | 'supply_risk'
+  | 'cost_impact'
+  | 'service_level'
+  | 'trend';
+
+export interface AgentCatalogItem {
+  id: string;
+  nombre: string;
+  tipo: AgentTipoCatalogo;
+  descripcion: string;
+  inputs: string[];
+  outputs: string[];
+  estado: AgentEstadoAgente;
+  ultimaRecomendacion: string;
+  tareaActual?: string;
+  informePendiente?: string;
+}
+
 export type RolUsuario = 'admin' | 'operaciones' | 'compras';
 
 export interface NexoState {
@@ -152,6 +196,9 @@ export interface NexoState {
   alertas: AlertaIA[];
   kpis: KPI[];
   agentes: AgentState[];
+  planificaciones: Planificacion[];
+  agentesCatalogo: AgentCatalogItem[];
+  agentesActivos: string[];
   sucursalActiva: string;
   rolActivo: RolUsuario;
 }

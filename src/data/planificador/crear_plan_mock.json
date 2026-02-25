@@ -1,0 +1,97 @@
+{
+  "headerKpis": [
+    { "label": "Meta total", "value": "S/ 2,400,000", "subtitle": "Objetivo trimestral", "trend": "up", "status": "green" },
+    { "label": "Ventas actuales", "value": "S/ 1,872,000", "subtitle": "Acumulado", "trend": "up", "status": "green" },
+    { "label": "% cumplimiento", "value": "78%", "subtitle": "vs meta", "trend": "up", "status": "amber" },
+    { "label": "Pronóstico cierre", "value": "S/ 2,310,000", "subtitle": "Con Agente de tendencias", "trend": "up", "status": "green" },
+    { "label": "Gap vs meta", "value": "S/ 90,000", "subtitle": "Por recuperar", "trend": "down", "status": "amber" }
+  ],
+  "metasCumplimiento": [
+    { "nombre": "Lima", "meta": 1200000, "real": 980000, "cumplimiento": 82 },
+    { "nombre": "Sur", "meta": 600000, "real": 420000, "cumplimiento": 70 },
+    { "nombre": "Norte", "meta": 600000, "real": 472000, "cumplimiento": 79 },
+    { "nombre": "Panel Solar PS-200", "meta": 450000, "real": 380000, "cumplimiento": 84 },
+    { "nombre": "Tanque TK-500", "meta": 380000, "real": 290000, "cumplimiento": 76 }
+  ],
+  "embudo": {
+    "etapas": [
+      { "nombre": "Prospección", "valor": 245 },
+      { "nombre": "Calificación", "valor": 128 },
+      { "nombre": "Propuesta", "valor": 72 },
+      { "nombre": "Negociación", "valor": 38 },
+      { "nombre": "Cierre", "valor": 18 }
+    ],
+    "flujoTotal": 521,
+    "flujoPonderado": 1840000,
+    "tasaCierre": 7.3,
+    "ticketPromedio": 42000
+  },
+  "pronostico": {
+    "real": [
+      { "mes": 1, "valor": 580000 },
+      { "mes": 2, "valor": 620000 },
+      { "mes": 3, "valor": 672000 }
+    ],
+    "base": [
+      { "mes": 4, "valor": 710000 },
+      { "mes": 5, "valor": 750000 },
+      { "mes": 6, "valor": 780000 }
+    ],
+    "optimista": [
+      { "mes": 4, "valor": 740000 },
+      { "mes": 5, "valor": 790000 },
+      { "mes": 6, "valor": 830000 }
+    ],
+    "conservador": [
+      { "mes": 4, "valor": 680000 },
+      { "mes": 5, "valor": 710000 },
+      { "mes": 6, "valor": 730000 }
+    ]
+  },
+  "segmentacion": {
+    "industria": [
+      { "segmento": "Minería", "ventas": 720000, "pct": 38 },
+      { "segmento": "Construcción", "ventas": 450000, "pct": 24 },
+      { "segmento": "Manufactura", "ventas": 380000, "pct": 20 },
+      { "segmento": "Energía", "ventas": 322000, "pct": 18 }
+    ],
+    "region": [
+      { "segmento": "Lima", "ventas": 980000, "pct": 52 },
+      { "segmento": "Arequipa", "ventas": 420000, "pct": 22 },
+      { "segmento": "Trujillo", "ventas": 280000, "pct": 15 },
+      { "segmento": "Otros", "ventas": 192000, "pct": 11 }
+    ],
+    "canal": [
+      { "segmento": "Directo", "ventas": 940000, "pct": 50 },
+      { "segmento": "Distribuidor", "ventas": 565000, "pct": 30 },
+      { "segmento": "Retail", "ventas": 377000, "pct": 20 }
+    ]
+  },
+  "rentabilidad": {
+    "margenBruto": 28.5,
+    "cac": 4200,
+    "ltv": 18500,
+    "tablaProductos": [
+      { "producto": "Panel Solar PS-200", "ingresos": 380000, "costo": 266000, "margen": 30 },
+      { "producto": "Tanque TK-500", "ingresos": 290000, "costo": 217500, "margen": 25 },
+      { "producto": "Tablero TE-400", "ingresos": 245000, "costo": 171500, "margen": 30 }
+    ]
+  },
+  "equipo": [
+    { "nombre": "María García", "ventas": 420000, "cuota": 400000, "cumplimiento": 105 },
+    { "nombre": "Carlos López", "ventas": 385000, "cuota": 400000, "cumplimiento": 96 },
+    { "nombre": "Ana Torres", "ventas": 352000, "cuota": 380000, "cumplimiento": 93 },
+    { "nombre": "Luis Mendoza", "ventas": 318000, "cuota": 350000, "cumplimiento": 91 },
+    { "nombre": "Rosa Vega", "ventas": 397000, "cuota": 420000, "cumplimiento": 95 }
+  ],
+  "tendencias": {
+    "mensual": [520, 580, 620, 590, 640, 672, 610, 655, 698, 720, 685, 710],
+    "anualAnterior": [480, 520, 555, 540, 580, 610, 565, 595, 630, 655, 620, 648]
+  },
+  "alertas": [
+    { "id": "a1", "titulo": "Meta en riesgo", "descripcion": "Sur al 70% de cumplimiento; faltan 2 semanas para cierre.", "severidad": "alta" },
+    { "id": "a2", "titulo": "Pipeline insuficiente", "descripcion": "Flujo en Negociación 15% por debajo del objetivo.", "severidad": "media" },
+    { "id": "a3", "titulo": "Caída en tasa de cierre", "descripcion": "Tasa de cierre del 7.3% vs 8.1% mismo periodo año anterior.", "severidad": "media" },
+    { "id": "a4", "titulo": "Producto TK-500 bajo meta", "descripcion": "Cumplimiento 76%; revisar disponibilidad y promociones.", "severidad": "baja" }
+  ]
+}

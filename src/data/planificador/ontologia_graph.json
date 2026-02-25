@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    { "id": "sku-gp3k", "type": "sku", "label": "Generador GP-3K" },
+    { "id": "sku-ps200", "type": "sku", "label": "Panel Solar PS-200" },
+    { "id": "sku-te400", "type": "sku", "label": "Tablero Eléctrico TE-400" },
+    { "id": "pl-lima-n", "type": "planta", "label": "Planta Lima Norte" },
+    { "id": "pl-arequipa", "type": "planta", "label": "Planta Arequipa" },
+    { "id": "prov-x", "type": "proveedor", "label": "Proveedor X" },
+    { "id": "prov-y", "type": "proveedor", "label": "Proveedor Y" },
+    { "id": "linea-2", "type": "linea", "label": "Línea 2 - Ensamble" }
+  ],
+  "edges": [
+    { "from": "prov-x", "to": "sku-gp3k", "label": "provee" },
+    { "from": "prov-y", "to": "sku-gp3k", "label": "alt" },
+    { "from": "prov-x", "to": "sku-ps200", "label": "provee" },
+    { "from": "pl-lima-n", "to": "sku-gp3k", "label": "produce" },
+    { "from": "pl-lima-n", "to": "sku-ps200", "label": "produce" },
+    { "from": "pl-arequipa", "to": "sku-gp3k", "label": "produce" },
+    { "from": "linea-2", "to": "sku-gp3k", "label": "ensambla" }
+  ]
+}
+

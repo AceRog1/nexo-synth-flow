@@ -1,0 +1,75 @@
+{
+  "kpis": {
+    "mape": 8.7,
+    "confianza_global": 0.89,
+    "horizonte_dias": 30
+  },
+  "series": [
+    { "dia": 1, "real": 118, "prediccion": 120, "limSup": 145, "limInf": 95 },
+    { "dia": 2, "real": 122, "prediccion": 121, "limSup": 146, "limInf": 96 },
+    { "dia": 3, "real": 130, "prediccion": 125, "limSup": 150, "limInf": 100 },
+    { "dia": 4, "real": 129, "prediccion": 127, "limSup": 152, "limInf": 102 },
+    { "dia": 5, "real": 135, "prediccion": 130, "limSup": 155, "limInf": 105 },
+    { "dia": 6, "real": 0, "prediccion": 132, "limSup": 157, "limInf": 107 },
+    { "dia": 7, "real": 0, "prediccion": 134, "limSup": 159, "limInf": 109 },
+    { "dia": 8, "real": 0, "prediccion": 138, "limSup": 163, "limInf": 113 },
+    { "dia": 9, "real": 0, "prediccion": 140, "limSup": 165, "limInf": 115 },
+    { "dia": 10, "real": 0, "prediccion": 143, "limSup": 168, "limInf": 118 }
+  ],
+  "productos": [
+    {
+      "id": "sku-ps200",
+      "nombre": "Panel Solar PS-200",
+      "tendencia": "+12%",
+      "confianza": 91,
+      "explainability": [
+        "Tendencia positiva de 3 trimestres",
+        "Campaña comercial en retail",
+        "Mejora en tiempos de entrega"
+      ]
+    },
+    {
+      "id": "sku-tk500",
+      "nombre": "Tanque Industrial TK-500",
+      "tendencia": "+5%",
+      "confianza": 87,
+      "explainability": [
+        "Contratos recurrentes con clientes mineros",
+        "Ajuste de precios estable",
+        "Variación estacional moderada"
+      ]
+    },
+    {
+      "id": "sku-bc30",
+      "nombre": "Bomba Centrífuga BC-30",
+      "tendencia": "-3%",
+      "confianza": 82,
+      "explainability": [
+        "Fin de proyecto de infraestructura",
+        "Sustitución por modelo BC-40",
+        "Inventario alto en canal distribuidor"
+      ]
+    },
+    {
+      "id": "sku-te400",
+      "nombre": "Tablero Eléctrico TE-400",
+      "tendencia": "+22%",
+      "confianza": 78,
+      "explainability": [
+        "Nuevas normas de seguridad eléctrica",
+        "Proyecto masivo en construcción comercial"
+      ]
+    },
+    {
+      "id": "sku-ca75",
+      "nombre": "Compresor de Aire CA-75",
+      "tendencia": "+8%",
+      "confianza": 85,
+      "explainability": [
+        "Crecimiento en sector alimentos",
+        "Renovación de contratos de mantenimiento"
+      ]
+    }
+  ]
+}
+

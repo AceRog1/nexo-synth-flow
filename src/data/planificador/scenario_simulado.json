@@ -1,0 +1,13 @@
+{
+  "nombre": "Aumento demanda +20%",
+  "series": [
+    { "dia": 1, "valor": 60 },
+    { "dia": 5, "valor": 66 },
+    { "dia": 10, "valor": 70 },
+    { "dia": 15, "valor": 74 },
+    { "dia": 20, "valor": 77 },
+    { "dia": 25, "valor": 80 },
+    { "dia": 30, "valor": 82 }
+  ]
+}
+

@@ -1,0 +1,72 @@
+{
+  "kpis": {
+    "otif": 89,
+    "riesgo_sop": 38,
+    "impacto_margen": -185000,
+    "inventario_riesgo": 120000,
+    "recomendaciones_activas": 3
+  },
+  "recomendaciones": [
+    {
+      "id": "rec-001",
+      "titulo": "Mover 40% de GP-3K a Planta Arequipa",
+      "agente": "ProductionPlannerAgent",
+      "impacto": {
+        "OTIF": 2.9,
+        "margen": -8000,
+        "inventario_riesgo": -12000
+      },
+      "confianza": 0.89,
+      "trace": ["SKU:GP-3K", "Planta:Lima Norte", "Proveedor:X", "LeadTime:30d"]
+    },
+    {
+      "id": "rec-002",
+      "titulo": "Activar turno extra en Línea 2",
+      "agente": "ProductionPlannerAgent",
+      "impacto": {
+        "OTIF": 1.8,
+        "margen": -12000,
+        "inventario_riesgo": -8000
+      },
+      "confianza": 0.74,
+      "trace": ["Linea:2", "Planta:Lima Norte"]
+    },
+    {
+      "id": "rec-003",
+      "titulo": "Priorizar SKUs de alto margen en Q3",
+      "agente": "InventoryOptimizerAgent",
+      "impacto": {
+        "OTIF": 1.2,
+        "margen": 24000,
+        "inventario_riesgo": -18000
+      },
+      "confianza": 0.81,
+      "trace": ["SKU:PS-200", "SKU:TE-400"]
+    }
+  ],
+  "comparador": {
+    "base": {
+      "otif": 86,
+      "margen": 0,
+      "inventario_riesgo": 150000
+    },
+    "plan_ia": {
+      "otif": 89,
+      "margen": -185000,
+      "inventario_riesgo": 120000
+    },
+    "optimizado": {
+      "otif": 92,
+      "margen": -150000,
+      "inventario_riesgo": 95000
+    }
+  },
+  "timeline": [
+    {
+      "id": "tl-001",
+      "timestamp": "2026-02-24T09:15:00Z",
+      "descripcion": "Se importó forecast IA para horizonte 30 días."
+    }
+  ]
+}
+
