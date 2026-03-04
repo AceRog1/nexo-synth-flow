@@ -1,5 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScanBarcode, MapPin } from "lucide-react";
+import WarehouseMap from "./WarehouseMap";
 import { type Product, type ShoeModel, getTimelineForModel } from "../../../data/traceabilityData";
 
 interface Props {
@@ -15,67 +16,114 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
 
   return (
     <Dialog open={!!product} onOpenChange={() => onClose()}>
-      <DialogContent className="max-w-2xl border-border bg-card">
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto border-border bg-card">
         <DialogHeader>
           <DialogTitle className="text-foreground">Trazabilidad del Producto</DialogTitle>
         </DialogHeader>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {/* Columna izquierda: Imagen y datos básicos */}
           <div>
-            <div className="overflow-hidden rounded-lg bg-background/50 mb-4">
+            <div className="mb-4 overflow-hidden rounded-lg bg-background/50">
               <img src={model.image} alt={product.model} className="h-48 w-full object-cover" />
             </div>
+
             <h3 className="text-xl font-bold text-foreground">{product.model}</h3>
+
             <div className="mt-2 space-y-1 text-sm text-muted-foreground">
               <p>Color: {product.color}</p>
               <p>Talla: {product.size}</p>
-              <p className="font-mono flex items-center gap-1.5">
+
+              <p className="flex items-center gap-1.5 font-mono">
                 <ScanBarcode className="h-3.5 w-3.5" />
                 {product.barcode}
               </p>
+
+              <p>Estante: {product.rack}</p>
             </div>
           </div>
 
+          {/* Columna derecha: Ubicación y mapa */}
           <div>
-            <div className="rounded-lg border border-stage-location/20 bg-stage-location-bg p-3 mb-4">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-location mb-2">
+            <div className="mb-4 rounded-lg border border-stage-location/20 bg-stage-location p-3">
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-location">
                 <MapPin className="h-3.5 w-3.5" /> Ubicación Actual
               </div>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-                <div><span className="text-muted-foreground">Zona:</span> <span className="font-medium text-foreground">{model.location.zone}</span></div>
-                <div><span className="text-muted-foreground">Pasillo:</span> <span className="font-medium text-foreground">{model.location.aisle}</span></div>
-                <div><span className="text-muted-foreground">Estante:</span> <span className="font-medium text-foreground">{model.location.rack}</span></div>
-                <div><span className="text-muted-foreground">Nivel:</span> <span className="font-medium text-foreground">{model.location.level}</span></div>
-              </div>
-              <div className="mt-3 flex items-center gap-2 text-[10px] text-status-ok font-medium">
-                <div className="h-2 w-2 rounded-full bg-status-ok animate-pulse"></div>
-                <ScanBarcode className="h-3 w-3 text-status-ok" />
-                <span>Código de barras escaneado en estante</span>
-              </div>
-              <div className="mt-1 text-[10px] text-muted-foreground">
-                Escaneado hace 12 seg — María Torres
-              </div>
-            </div>
 
-            <div>
-              <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Línea de Tiempo del Producto
-              </h4>
-              <div className="relative space-y-3 pl-4 before:absolute before:left-[7px] before:top-1 before:h-[calc(100%-8px)] before:w-px before:bg-border">
-                {timeline.map((e, i) => (
-                  <div key={i} className="relative flex items-start gap-3">
-                    <div className={`absolute left-[-9px] top-1 h-3 w-3 rounded-full border-2 ${
+              <div className="space-y-2 text-xs">
+                <p className="text-muted-foreground">Centro de Distribución Lima Norte</p>
+
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+                  <div>
+                    <span className="text-muted-foreground">Zona:</span>{" "}
+                    <span className="font-medium text-foreground">{model.location.zone}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Pasillo:</span>{" "}
+                    <span className="font-medium text-foreground">{model.location.aisle}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Estante:</span>{" "}
+                    <span className="font-medium text-foreground">{model.location.rack}</span>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground">Nivel:</span>{" "}
+                    <span className="font-medium text-foreground">{model.location.level}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1 text-[10px] text-stage-location">
+                  <ScanBarcode className="h-3 w-3 scan-pulse" />
+                  Hace 12 seg — María Torres
+                </div>
+
+                <div className="inline-flex items-center gap-1 rounded-full border border-stage-location/30 bg-stage-location/10 px-2 py-0.5 text-[10px] font-medium text-stage-location">
+                  <MapPin className="h-3 w-3" /> Ubicación Verificada
+                </div>
+              </div>
+
+              {/* Mapa del almacén con posición destacada */}
+              <div className="mt-4">
+                <WarehouseMap highlightId={product.currentPositionId} />
+              </div>
+
+              {/* Historial de movimientos */}
+              {product.movementHistory && product.movementHistory.length > 0 && (
+                <div className="mt-3 text-[10px] text-muted-foreground">
+                  Movido recientemente: {product.movementHistory[0].positionId} →{" "}
+                  {product.currentPositionId} (hace{" "}
+                  {Math.round(
+                    (Date.now() - new Date(product.movementHistory[0].timestamp).getTime()) /
+                      60000
+                  )}{" "}
+                  min)
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Timeline en ancho completo */}
+          <div className="md:col-span-2">
+            <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Línea de Tiempo del Producto
+            </h4>
+
+            <div className="relative space-y-3 pl-4 before:absolute before:left-[7px] before:top-1 before:h-[calc(100%-8px)] before:w-px before:bg-border">
+              {timeline.map((e, i) => (
+                <div key={i} className="relative flex items-start gap-3">
+                  <div
+                    className={`absolute left-[-9px] top-1 h-3 w-3 rounded-full border-2 ${
                       i === timeline.length - 1
                         ? "border-stage-location bg-stage-location"
                         : "border-muted-foreground/40 bg-card"
-                    }`} />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-foreground">{e.label}</p>
-                      <p className="text-[10px] text-muted-foreground font-mono">{e.date}</p>
-                    </div>
+                    }`}
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-foreground">{e.label}</p>
+                    <p className="font-mono text-[10px] text-muted-foreground">{e.date}</p>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

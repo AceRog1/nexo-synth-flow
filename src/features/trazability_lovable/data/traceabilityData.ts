@@ -60,6 +60,12 @@ export interface Product {
   size: number;
   barcode: string;
   rack: number;
+  currentPositionId: string; // Nueva: posición actual en el mapa
+  movementHistory?: { // Nueva: historial de movimientos
+    positionId: string;
+    timestamp: string;
+    movedBy: string;
+  }[];
 }
 
 export interface TimelineEvent {
@@ -160,15 +166,28 @@ export const getStockStatus = (model: ShoeModel): "ok" | "low" | "out" => {
 
 export const generateProducts = (model: ShoeModel, lot: Lot): Product[] => {
   const sizesArr = [38, 39, 40, 41, 42, 43, 44];
-  return Array.from({ length: lot.quantity }, (_, i) => ({
-    id: i + 1,
-    modelId: model.id,
-    model: model.name,
-    color: model.color,
-    size: sizesArr[i % sizesArr.length],
-    barcode: `${model.sku.split("-").slice(0, 2).join("-")}-${sizesArr[i % sizesArr.length]}-${String(i + 1).padStart(5, "0")}`,
-    rack: model.location.rack,
-  }));
+  const validPositions = ["A1","A2","A3","A4","B1","B2","B3","B4","C1","C2","C3","C4","C5","C6","D1","D2"];
+  
+  return Array.from({ length: lot.quantity }, (_, i) => {
+    const currentPositionId = validPositions[i % validPositions.length];
+    const previousPositionId = i > 0 ? validPositions[(i - 1) % validPositions.length] : null;
+    
+    return {
+      id: i + 1,
+      modelId: model.id,
+      model: model.name,
+      color: model.color,
+      size: sizesArr[i % sizesArr.length],
+      barcode: `${model.sku.split("-").slice(0, 2).join("-")}-${sizesArr[i % sizesArr.length]}-${String(i + 1).padStart(5, "0")}`,
+      rack: model.location.rack,
+      currentPositionId,
+      movementHistory: previousPositionId ? [{
+        positionId: previousPositionId,
+        timestamp: new Date(Date.now() - (i * 3600000)).toISOString(),
+        movedBy: ["María Torres", "Carlos Rivas", "Ana López", "Pedro Gómez"][i % 4]
+      }] : []
+    };
+  });
 };
 
 export const getTimelineForModel = (modelId: string): TimelineEvent[] => {
