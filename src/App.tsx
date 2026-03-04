@@ -11,6 +11,7 @@ import RiesgosGlobales from "./pages/RiesgosGlobales";
 import ImpactoFinanciero from "./pages/ImpactoFinanciero";
 import GrafoOntologico from "./pages/GrafoOntologico";
 import Trazabilidad from "./pages/Trazabilidad";
+import LovableTrazability from "./features/trazability_lovable/LovableTrazability";
 import ForecastIA from "./pages/ForecastIA";
 import Produccion from "./pages/Produccion";
 import Inventarios from "./pages/Inventarios";
@@ -42,7 +43,7 @@ const App = () => (
               <Route path="/riesgos" element={<RiesgosGlobales />} />
               <Route path="/impacto-financiero" element={<ImpactoFinanciero />} />
               <Route path="/grafo" element={<GrafoOntologico />} />
-              <Route path="/trazabilidad" element={<Trazabilidad />} />
+              <Route path="/trazabilidad" element={<LovableTrazability />} />
               <Route path="/forecast" element={<ForecastIA />} />
               <Route path="/planificador" element={<PlanificadorEstrategico />} />
               <Route path="/planificador/crear" element={<PlanificadorCrear />} />

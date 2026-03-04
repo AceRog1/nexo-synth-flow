@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScanBarcode, MapPin } from "lucide-react";
-import { type Product, type ShoeModel, getTimelineForModel } from "@/data/traceabilityData";
+import { type Product, type ShoeModel, getTimelineForModel } from "../../../data/traceabilityData";
 
 interface Props {
   product: Product | null;

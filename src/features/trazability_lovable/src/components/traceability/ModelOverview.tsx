@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ShoppingBag, TrendingUp, TrendingDown, AlertTriangle } from "lucide-react";
-import { shoeModels, getStockStatus, type ShoeModel } from "@/data/traceabilityData";
+import { shoeModels, getStockStatus, type ShoeModel } from "../../../data/traceabilityData";
 
 interface Props {
   selectedModelId: string | null;

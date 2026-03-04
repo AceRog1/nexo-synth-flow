@@ -4,7 +4,7 @@ import WarehouseMap from "./WarehouseMap";
 import {
   type ShoeModel, type Lot,
   suppliers, materials, getSupplier, getMaterial, getProductionLine, getLot, getModel,
-} from "@/data/traceabilityData";
+} from "../../../data/traceabilityData";
 
 const Connector = () => (
   <div className="flex flex-shrink-0 items-center px-1">

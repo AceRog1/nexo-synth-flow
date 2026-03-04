@@ -1,5 +1,5 @@
 import { Package, ArrowUpRight, Clock, ShoppingCart } from "lucide-react";
-import { type ShoeModel, getStockStatus } from "@/data/traceabilityData";
+import { type ShoeModel, getStockStatus } from "../../../data/traceabilityData";
 
 interface Props {
   model: ShoeModel;

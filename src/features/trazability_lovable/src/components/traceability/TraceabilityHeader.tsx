@@ -1,7 +1,7 @@
 import { Package, MapPin, ScanBarcode, Factory } from "lucide-react";
 import { motion } from "framer-motion";
 import SearchBar from "./SearchBar";
-import { type ShoeModel, getLot, lots } from "@/data/traceabilityData";
+import { type ShoeModel, getLot, lots } from "../../../data/traceabilityData";
 
 interface Props {
   model: ShoeModel;

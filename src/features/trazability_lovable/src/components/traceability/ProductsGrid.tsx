@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ScanBarcode } from "lucide-react";
 import { motion } from "framer-motion";
 import ProductDetailDialog from "./ProductDetailDialog";
-import { type ShoeModel, type Lot, type Product, generateProducts } from "@/data/traceabilityData";
+import { type ShoeModel, type Lot, type Product, generateProducts } from "../../../data/traceabilityData";
 
 interface Props {
   model: ShoeModel;

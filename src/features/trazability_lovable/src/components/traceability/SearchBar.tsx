@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
-import { searchModels, getStockStatus, type ShoeModel } from "@/data/traceabilityData";
+import { searchModels, getStockStatus, type ShoeModel } from "../../../data/traceabilityData";
 
 interface Props {
   onSelectModel: (model: ShoeModel) => void;

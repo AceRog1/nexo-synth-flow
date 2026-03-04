@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ClipboardList, Hammer, ShieldCheck, Warehouse, ScanBarcode } from "lucide-react";
-import { type ShoeModel, getTimelineForModel } from "@/data/traceabilityData";
+import { type ShoeModel, getTimelineForModel } from "../../../data/traceabilityData";
 
 const icons = [ClipboardList, Hammer, ShieldCheck, Warehouse, ScanBarcode];
 const colors = ["text-stage-materials", "text-stage-production", "text-status-ok", "text-stage-supplier", "text-stage-location"];
