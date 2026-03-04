@@ -47,9 +47,13 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
                 <div><span className="text-muted-foreground">Estante:</span> <span className="font-medium text-foreground">{model.location.rack}</span></div>
                 <div><span className="text-muted-foreground">Nivel:</span> <span className="font-medium text-foreground">{model.location.level}</span></div>
               </div>
-              <div className="mt-2 flex items-center gap-1 text-[10px] text-stage-location">
-                <ScanBarcode className="h-3 w-3 scan-pulse" />
-                Último escaneo: Feb 21 — 09:12 — María Torres
+              <div className="mt-3 flex items-center gap-2 text-[10px] text-status-ok font-medium">
+                <div className="h-2 w-2 rounded-full bg-status-ok animate-pulse"></div>
+                <ScanBarcode className="h-3 w-3 text-status-ok" />
+                <span>Código de barras escaneado en estante</span>
+              </div>
+              <div className="mt-1 text-[10px] text-muted-foreground">
+                Escaneado hace 12 seg — María Torres
               </div>
             </div>
 

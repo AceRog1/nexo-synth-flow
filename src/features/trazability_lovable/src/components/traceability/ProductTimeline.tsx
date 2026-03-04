@@ -14,9 +14,9 @@ const ProductTimeline = ({ model }: Props) => {
 
   return (
     <div className="rounded-lg border border-border bg-card p-5">
-      <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+      <div className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
         Ciclo de Vida del Producto — {model.name}
-      </h2>
+      </div>
       <div className="flex items-center gap-0 overflow-x-auto pb-2">
         {events.map((e, i) => {
           const Icon = icons[i % icons.length];

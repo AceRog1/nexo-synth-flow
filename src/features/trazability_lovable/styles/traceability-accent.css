@@ -1,0 +1,55 @@
+.traceability-accent {
+  /* Status colors */
+  --ok: #22c55e;
+  --low: #f59e0b;
+  --issue: #ef4444;
+  --accent: #14b8a6; /* teal para nuevo/ubicación */
+  --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
+  
+  /* Stage colors */
+  --stage-supplier: #60a5fa;
+  --stage-materials: #fbbf24;
+  --stage-production: #f87171;
+  --stage-lot: #22c55e;
+  --stage-location: #14b8a6;
+  --stage-product: #64748b;
+}
+
+/* Text colors */
+.traceability-accent .text-status-ok { color: var(--ok); }
+.traceability-accent .text-status-low { color: var(--low); }
+.traceability-accent .text-status-issue { color: var(--issue); }
+
+.traceability-accent .text-stage-supplier { color: var(--stage-supplier); }
+.traceability-accent .text-stage-materials { color: var(--stage-materials); }
+.traceability-accent .text-stage-production { color: var(--stage-production); }
+.traceability-accent .text-stage-lot { color: var(--stage-lot); }
+.traceability-accent .text-stage-location { color: var(--stage-location); }
+.traceability-accent .text-stage-product { color: var(--stage-product); }
+
+/* Background colors */
+.traceability-accent .bg-status-ok { background-color: color-mix(in srgb, var(--ok) 12%, transparent); }
+.traceability-accent .bg-status-low { background-color: color-mix(in srgb, var(--low) 12%, transparent); }
+.traceability-accent .bg-status-issue { background-color: color-mix(in srgb, var(--issue) 12%, transparent); }
+
+.traceability-accent .bg-stage-supplier { background-color: color-mix(in srgb, var(--stage-supplier) 15%, transparent); }
+.traceability-accent .bg-stage-materials { background-color: color-mix(in srgb, var(--stage-materials) 15%, transparent); }
+.traceability-accent .bg-stage-production { background-color: color-mix(in srgb, var(--stage-production) 15%, transparent); }
+.traceability-accent .bg-stage-lot { background-color: color-mix(in srgb, var(--stage-lot) 15%, transparent); }
+.traceability-accent .bg-stage-location { background-color: color-mix(in srgb, var(--stage-location) 15%, transparent); }
+
+/* Border colors */
+.traceability-accent .border-status-ok { border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+.traceability-accent .border-status-low { border-color: color-mix(in srgb, var(--low) 35%, transparent); }
+.traceability-accent .border-status-issue { border-color: color-mix(in srgb, var(--issue) 35%, transparent); }
+
+.traceability-accent .border-stage-supplier { border-color: color-mix(in srgb, var(--stage-supplier) 40%, transparent); }
+.traceability-accent .border-stage-materials { border-color: color-mix(in srgb, var(--stage-materials) 35%, transparent); }
+.traceability-accent .border-stage-production { border-color: color-mix(in srgb, var(--stage-production) 35%, transparent); }
+.traceability-accent .border-stage-lot { border-color: color-mix(in srgb, var(--stage-lot) 40%, transparent); }
+.traceability-accent .border-stage-location { border-color: color-mix(in srgb, var(--stage-location) 35%, transparent); }
+
+/* Accent highlight */
+.traceability-accent .bg-accent-soft { background-color: var(--accent-soft); }
+.traceability-accent .text-accent { color: var(--accent); }
+.traceability-accent .border-accent { border-color: var(--accent); }

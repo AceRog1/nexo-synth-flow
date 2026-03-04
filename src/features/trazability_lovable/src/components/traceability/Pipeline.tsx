@@ -34,7 +34,7 @@ const Pipeline = ({ model, lot }: Props) => {
       <div className="flex items-stretch gap-0 min-w-[1100px]">
         {/* Proveedores */}
         <motion.div custom={0} variants={stageVariant} initial="hidden" animate="visible"
-          className="flex-shrink-0 w-[180px] rounded-lg border border-stage-supplier/20 bg-stage-supplier-bg p-3 stage-glow-supplier"
+          className="flex-shrink-0 w-[180px] rounded-lg border border-stage-supplier/20 bg-stage-supplier p-3 stage-glow-supplier"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-supplier">
             <Factory className="h-3.5 w-3.5" /> Proveedores
@@ -53,7 +53,7 @@ const Pipeline = ({ model, lot }: Props) => {
 
         {/* Materiales */}
         <motion.div custom={1} variants={stageVariant} initial="hidden" animate="visible"
-          className="flex-shrink-0 w-[170px] rounded-lg border border-stage-materials/20 bg-stage-materials-bg p-3 stage-glow-materials"
+          className="flex-shrink-0 w-[170px] rounded-lg border border-stage-materials/20 bg-stage-materials p-3 stage-glow-materials"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-materials">
             <Layers className="h-3.5 w-3.5" /> Materiales
@@ -75,7 +75,7 @@ const Pipeline = ({ model, lot }: Props) => {
 
         {/* Producción */}
         <motion.div custom={2} variants={stageVariant} initial="hidden" animate="visible"
-          className="flex-shrink-0 w-[160px] rounded-lg border border-stage-production/20 bg-stage-production-bg p-3 stage-glow-production"
+          className="flex-shrink-0 w-[160px] rounded-lg border border-stage-production/20 bg-stage-production p-3 stage-glow-production"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-production">
             <Cog className="h-3.5 w-3.5" /> Producción
@@ -92,7 +92,7 @@ const Pipeline = ({ model, lot }: Props) => {
 
         {/* Lote */}
         <motion.div custom={3} variants={stageVariant} initial="hidden" animate="visible"
-          className="flex-shrink-0 w-[170px] rounded-lg border-2 border-stage-lot/40 bg-stage-lot-bg p-3 stage-glow-lot"
+          className="flex-shrink-0 w-[170px] rounded-lg border-2 border-stage-lot/40 bg-stage-lot p-3 stage-glow-lot"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-lot">
             <Package className="h-3.5 w-3.5" /> Lote
@@ -119,7 +119,7 @@ const Pipeline = ({ model, lot }: Props) => {
 
         {/* Ubicación Verificada */}
         <motion.div custom={4} variants={stageVariant} initial="hidden" animate="visible"
-          className="flex-shrink-0 w-[200px] rounded-lg border border-stage-location/20 bg-stage-location-bg p-3 stage-glow-location"
+          className="flex-shrink-0 w-[200px] rounded-lg border border-stage-location/20 bg-stage-location p-3"
         >
           <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-location">
             <ScanBarcode className="h-3.5 w-3.5" /> Ubicación Verificada
@@ -139,7 +139,9 @@ const Pipeline = ({ model, lot }: Props) => {
             <div className="inline-flex items-center gap-1 rounded-full border border-stage-location/30 bg-stage-location/10 px-2 py-0.5 text-[10px] font-medium text-stage-location">
               <MapPin className="h-3 w-3" /> Ubicación Verificada
             </div>
-            <WarehouseMap highlightRow={model.location.level - 1} highlightCol={model.location.rack - 1} />
+            <div className="mt-2">
+              <WarehouseMap compact={true} />
+            </div>
           </div>
         </motion.div>
 
