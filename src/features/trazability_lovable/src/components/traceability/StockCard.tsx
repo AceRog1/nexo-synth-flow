@@ -41,13 +41,13 @@ const StockCard = ({ model }: Props) => {
         </div>
         <div>
           <p className="font-mono text-lg font-bold text-status-ok">{model.stock.available}</p>
-          <p className="flex items-center justify-center gap-0.5 text-[10px] text-muted-foreground">
+          <p className="flex items-center justify-center gap-0.5 text-[10px] text-status-ok">
             <ArrowUpRight className="h-2.5 w-2.5" /> Disponible
           </p>
         </div>
         <div>
           <p className="font-mono text-lg font-bold text-status-low">{model.stock.reserved}</p>
-          <p className="flex items-center justify-center gap-0.5 text-[10px] text-muted-foreground">
+          <p className="flex items-center justify-center gap-0.5 text-[10px] text-status-low">
             <Clock className="h-2.5 w-2.5" /> Reservado
           </p>
         </div>

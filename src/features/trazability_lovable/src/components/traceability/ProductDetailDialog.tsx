@@ -1,7 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScanBarcode, MapPin, Check } from "lucide-react";
 import WarehouseMap from "./WarehouseMap";
-import { type Product, type ShoeModel, getTimelineForModel } from "../../../data/traceabilityData";
+import { type Product, type ShoeModel, getTimelineForModel, getPositionInfo } from "../../../data/traceabilityData";
 
 interface Props {
   product: Product | null;
@@ -35,7 +35,7 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
                 <ScanBarcode className="h-3.5 w-3.5" />
                 {product.barcode}
               </p>
-              <p>Estante: {product.rack}</p>
+              <p>Estante: {getPositionInfo(product.currentPositionId).rack}</p>
             </div>
           </div>
 
@@ -49,20 +49,24 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
                 <p className="text-muted-foreground">Centro de Distribución Lima Norte</p>
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                   <div>
+                    <span className="text-muted-foreground">Posición:</span>{" "}
+                    <span className="font-medium text-foreground">{product.currentPositionId}</span>
+                  </div>
+                  <div>
                     <span className="text-muted-foreground">Zona:</span>{" "}
-                    <span className="font-medium text-foreground">{model.location.zone}</span>
+                    <span className="font-medium text-foreground">{getPositionInfo(product.currentPositionId).zone}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Pasillo:</span>{" "}
-                    <span className="font-medium text-foreground">{model.location.aisle}</span>
+                    <span className="font-medium text-foreground">{getPositionInfo(product.currentPositionId).aisle}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Estante:</span>{" "}
-                    <span className="font-medium text-foreground">{model.location.rack}</span>
+                    <span className="font-medium text-foreground">{getPositionInfo(product.currentPositionId).rack}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Nivel:</span>{" "}
-                    <span className="font-medium text-foreground">{model.location.level}</span>
+                    <span className="font-medium text-foreground">{getPositionInfo(product.currentPositionId).level}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-stage-location">

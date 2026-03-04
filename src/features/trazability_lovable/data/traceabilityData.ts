@@ -190,6 +190,30 @@ export const generateProducts = (model: ShoeModel, lot: Lot): Product[] => {
   });
 };
 
+// Función para obtener información de ubicación basada en el positionId
+export const getPositionInfo = (positionId: string): { zone: string; aisle: string; rack: string; level: string } => {
+  const positionMap: Record<string, { zone: string; aisle: string; rack: string; level: string }> = {
+    "A1": { zone: "A", aisle: "1", rack: "A-01", level: "1" },
+    "A2": { zone: "A", aisle: "1", rack: "A-02", level: "1" },
+    "A3": { zone: "A", aisle: "1", rack: "A-03", level: "1" },
+    "A4": { zone: "A", aisle: "1", rack: "A-04", level: "1" },
+    "B1": { zone: "B", aisle: "2", rack: "B-01", level: "2" },
+    "B2": { zone: "B", aisle: "2", rack: "B-02", level: "2" },
+    "B3": { zone: "B", aisle: "2", rack: "B-03", level: "2" },
+    "B4": { zone: "B", aisle: "2", rack: "B-04", level: "2" },
+    "C1": { zone: "C", aisle: "3", rack: "C-01", level: "3" },
+    "C2": { zone: "C", aisle: "3", rack: "C-02", level: "3" },
+    "C3": { zone: "C", aisle: "3", rack: "C-03", level: "3" },
+    "C4": { zone: "C", aisle: "3", rack: "C-04", level: "3" },
+    "C5": { zone: "C", aisle: "3", rack: "C-05", level: "3" },
+    "C6": { zone: "C", aisle: "3", rack: "C-06", level: "3" },
+    "D1": { zone: "D", aisle: "4", rack: "D-01", level: "4" },
+    "D2": { zone: "D", aisle: "4", rack: "D-02", level: "4" },
+  };
+  
+  return positionMap[positionId] || { zone: "A", aisle: "1", rack: "A-01", level: "1" };
+};
+
 export const getTimelineForModel = (modelId: string): TimelineEvent[] => {
   const base: TimelineEvent[] = [
     { date: "2026-02-18 08:30", label: "Materias primas recibidas" },

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ScanBarcode } from "lucide-react";
 import { motion } from "framer-motion";
 import ProductDetailDialog from "./ProductDetailDialog";
-import { type ShoeModel, type Lot, type Product, generateProducts } from "../../../data/traceabilityData";
+import { type ShoeModel, type Lot, type Product, generateProducts, getPositionInfo } from "../../../data/traceabilityData";
 
 interface Props {
   model: ShoeModel;
@@ -43,7 +43,9 @@ const ProductsGrid = ({ model, lot }: Props) => {
                 <ScanBarcode className="h-3 w-3" />
                 {p.barcode}
               </p>
-              <p className="text-[10px] text-muted-foreground">Estante {p.rack}</p>
+              <p className="text-[10px] text-muted-foreground">
+                Ubicación: {p.currentPositionId} (Zona {getPositionInfo(p.currentPositionId).zone})
+              </p>
             </motion.button>
           ))}
         </div>
