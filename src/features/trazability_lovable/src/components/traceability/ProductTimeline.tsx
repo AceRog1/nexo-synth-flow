@@ -21,6 +21,7 @@ const ProductTimeline = ({ model }: Props) => {
         {events.map((e, i) => {
           const Icon = icons[i % icons.length];
           const color = colors[i % colors.length];
+          const isScanEvent = e.label.toLowerCase().includes("código de barras") || e.label.toLowerCase().includes("escaneado");
           return (
             <div key={i} className="flex items-center">
               <motion.div
@@ -35,8 +36,8 @@ const ProductTimeline = ({ model }: Props) => {
                 <p className="mt-2 text-xs font-medium text-foreground leading-tight">{e.label}</p>
                 <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">{e.date}</p>
               </motion.div>
-              {i < events.length - 1 && (
-                <div className="h-px w-8 flex-shrink-0 pipeline-connector" />
+              {isScanEvent && (
+                <div className="absolute left-2 top-1/2 w-2 h-2 rounded-full bg-status-ok border border-status-ok"></div>
               )}
             </div>
           );

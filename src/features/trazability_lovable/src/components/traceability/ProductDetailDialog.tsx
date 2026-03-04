@@ -1,5 +1,5 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { ScanBarcode, MapPin } from "lucide-react";
+import { ScanBarcode, MapPin, Check } from "lucide-react";
 import WarehouseMap from "./WarehouseMap";
 import { type Product, type ShoeModel, getTimelineForModel } from "../../../data/traceabilityData";
 
@@ -27,32 +27,26 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
             <div className="mb-4 overflow-hidden rounded-lg bg-background/50">
               <img src={model.image} alt={product.model} className="h-48 w-full object-cover" />
             </div>
-
             <h3 className="text-xl font-bold text-foreground">{product.model}</h3>
-
             <div className="mt-2 space-y-1 text-sm text-muted-foreground">
               <p>Color: {product.color}</p>
               <p>Talla: {product.size}</p>
-
               <p className="flex items-center gap-1.5 font-mono">
                 <ScanBarcode className="h-3.5 w-3.5" />
                 {product.barcode}
               </p>
-
               <p>Estante: {product.rack}</p>
             </div>
           </div>
 
           {/* Columna derecha: Ubicación y mapa */}
           <div>
-            <div className="mb-4 rounded-lg border border-stage-location/20 bg-stage-location p-3">
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-location">
+            <div className="mb-4 rounded-lg border border-stage-location/20 bg-stage-location-bg p-3">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-stage-location mb-2">
                 <MapPin className="h-3.5 w-3.5" /> Ubicación Actual
               </div>
-
               <div className="space-y-2 text-xs">
                 <p className="text-muted-foreground">Centro de Distribución Lima Norte</p>
-
                 <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                   <div>
                     <span className="text-muted-foreground">Zona:</span>{" "}
@@ -71,12 +65,10 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
                     <span className="font-medium text-foreground">{model.location.level}</span>
                   </div>
                 </div>
-
                 <div className="flex items-center gap-1 text-[10px] text-stage-location">
                   <ScanBarcode className="h-3 w-3 scan-pulse" />
                   Hace 12 seg — María Torres
                 </div>
-
                 <div className="inline-flex items-center gap-1 rounded-full border border-stage-location/30 bg-stage-location/10 px-2 py-0.5 text-[10px] font-medium text-stage-location">
                   <MapPin className="h-3 w-3" /> Ubicación Verificada
                 </div>
@@ -107,23 +99,36 @@ const ProductDetailDialog = ({ product, model, onClose }: Props) => {
             <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Línea de Tiempo del Producto
             </h4>
-
-            <div className="relative space-y-3 pl-4 before:absolute before:left-[7px] before:top-1 before:h-[calc(100%-8px)] before:w-px before:bg-border">
-              {timeline.map((e, i) => (
-                <div key={i} className="relative flex items-start gap-3">
-                  <div
-                    className={`absolute left-[-9px] top-1 h-3 w-3 rounded-full border-2 ${
-                      i === timeline.length - 1
-                        ? "border-stage-location bg-stage-location"
-                        : "border-muted-foreground/40 bg-card"
-                    }`}
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-foreground">{e.label}</p>
-                    <p className="font-mono text-[10px] text-muted-foreground">{e.date}</p>
+            <div className="relative space-y-2 pl-8 before:absolute before:left-[6px] before:top-0 before:h-[calc(100%-8px)] before:w-px before:bg-border">
+              {timeline.map((e, i) => {
+                const isScan = i === timeline.length - 1;
+                return (
+                  <div key={i} className="relative flex items-start gap-3 py-0.5">
+                    {/* Columna izquierda: línea y dot */}
+                    <div className="relative w-6 flex justify-center">
+                      <div className={`mt-1 h-3 w-3 rounded-full border-2 ${
+                        isScan 
+                          ? "border-emerald-500 bg-emerald-500/20" 
+                          : "border-muted-foreground/30 bg-card"
+                      }`}>
+                        {isScan && (
+                          <Check className="absolute top-1/2 left-1/2 h-2.5 w-2.5 text-emerald-600" />
+                        )}
+                      </div>
+                    </div>
+                    
+                    {/* Columna derecha: contenido */}
+                    <div className="min-w-0 flex-1">
+                      <p className={`text-xs font-medium ${
+                        isScan ? "text-emerald-700" : "text-foreground"
+                      }`}>{e.label}</p>
+                      <p className={`text-[10px] font-mono ${
+                        isScan ? "text-emerald-700/70" : "text-muted-foreground"
+                      }`}>{e.date}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
