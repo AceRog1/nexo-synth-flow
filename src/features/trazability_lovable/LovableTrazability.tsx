@@ -22,37 +22,40 @@ export default function LovableTrazability() {
     };
 
     return (
-        <div className="traceability-accent min-h-screen bg-background p-4 md:p-6 lg:p-8">
-            <div className="-mt-2 mb-1">
+        <div className="traceability-accent w-full max-w-none">
+            {/* Header de la vista */}
+            <div className="-mt-2 mb-6">
                 <h1 className="text-2xl font-bold text-foreground mb-1">Trazabilidad</h1>
                 <p className="text-sm text-muted-foreground">
                     Sistema de seguimiento y gestión de inventario
                 </p>
             </div>
-            <div className="mb-6">
-                <TraceabilityHeader model={selectedModel} onSelectModel={handleSelectModel} />
-            </div>
-            <div className="mx-auto max-w-[1400px] space-y-6">
-                <ModelOverview
-                    selectedModelId={selectedModel.id}
-                    onSelectModel={handleSelectModel}
-                />
 
-                <StockCard model={selectedModel} />
-                {selectedLot ? (
-                    <>
-                        <Pipeline model={selectedModel} lot={selectedLot} />
-                        <ProductsGrid model={selectedModel} lot={selectedLot} />
-                        <ProductTimeline model={selectedModel} />
-                    </>
-                ) : (
-                    <div className="rounded-lg border border-border bg-card p-5">
-                        <p className="text-center text-muted-foreground">
-                            No hay lotes disponibles para el modelo: {selectedModel.name}
-                        </p>
-                    </div>
-                )}
-            </div>
+            {/* LOTE primero - orden original */}
+            <TraceabilityHeader model={selectedModel} onSelectModel={handleSelectModel} />
+
+            {/* ModelOverview */}
+            <ModelOverview
+                selectedModelId={selectedModel.id}
+                onSelectModel={handleSelectModel}
+            />
+
+            {/* Cards inferiores */}
+            <StockCard model={selectedModel} />
+
+            {selectedLot ? (
+                <>
+                    <Pipeline model={selectedModel} lot={selectedLot} />
+                    <ProductsGrid model={selectedModel} lot={selectedLot} />
+                    <ProductTimeline model={selectedModel} />
+                </>
+            ) : (
+                <div className="rounded-lg border border-border bg-card p-5">
+                    <p className="text-center text-muted-foreground">
+                        No hay lotes disponibles para el modelo: {selectedModel.name}
+                    </p>
+                </div>
+            )}
         </div>
     );
 }

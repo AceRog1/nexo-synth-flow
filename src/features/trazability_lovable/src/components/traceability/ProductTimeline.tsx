@@ -42,7 +42,7 @@ const ProductTimeline = ({ model }: Props) => {
             return (
               <div
                 key={i}
-                className="relative z-10 flex flex-col items-center text-center min-w-[120px]"
+                className="relative z-10 flex flex-col items-center text-center flex-shrink-0 px-2"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
