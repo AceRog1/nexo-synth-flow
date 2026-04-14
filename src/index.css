@@ -51,6 +51,25 @@
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 218 50% 30%;
     --sidebar-ring: 161 79% 27%;
+
+    /* Traceability stage colors */
+    --stage-supplier: 220 10% 45%;
+    --stage-supplier-bg: 220 10% 14%;
+    --stage-materials: 210 70% 50%;
+    --stage-materials-bg: 210 70% 12%;
+    --stage-production: 30 85% 55%;
+    --stage-production-bg: 30 85% 12%;
+    --stage-lot: 145 60% 45%;
+    --stage-lot-bg: 145 60% 12%;
+    --stage-location: 170 60% 45%;
+    --stage-location-bg: 170 60% 10%;
+    --stage-product: 220 15% 50%;
+    --stage-product-bg: 220 15% 12%;
+
+    /* Status colors */
+    --status-ok: 145 60% 45%;
+    --status-attention: 45 90% 55%;
+    --status-issue: 0 70% 50%;
   }
 }
 
@@ -84,6 +103,29 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+
+  /* Traceability utilities */
+  .stage-glow-supplier {
+    box-shadow: 0 0 20px hsl(220 10% 45% / 0.15);
+  }
+  .stage-glow-materials {
+    box-shadow: 0 0 20px hsl(210 70% 50% / 0.15);
+  }
+  .stage-glow-production {
+    box-shadow: 0 0 20px hsl(30 85% 55% / 0.15);
+  }
+  .stage-glow-lot {
+    box-shadow: 0 0 25px hsl(145 60% 45% / 0.2);
+  }
+  .stage-glow-location {
+    box-shadow: 0 0 20px hsl(170 60% 45% / 0.15);
+  }
+  .scan-pulse {
+    animation: scanPulse 2s ease-in-out infinite;
+  }
+  .pipeline-connector {
+    background: linear-gradient(90deg, hsl(var(--border)) 0%, hsl(var(--muted-foreground) / 0.3) 50%, hsl(var(--border)) 100%);
+  }
 }
 
 /* React Flow overrides */
@@ -92,4 +134,9 @@
 }
 .react-flow__attribution {
   display: none !important;
+}
+
+@keyframes scanPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
